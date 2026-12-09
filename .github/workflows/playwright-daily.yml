@@ -1,0 +1,42 @@
+name: Dagelijkse Playwright Test
+
+on:
+  schedule:
+    # Draait elke dag om 06:00 UTC (07:00 wintertijd / 08:00 zomertijd)
+    - cron: '0 6 * * *'
+  # Hiermee kun je de test ook handmatig starten om direct te testen
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: Node.js instellen
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Dependencies installeren
+        run: npm ci
+
+      - name: Playwright browsers installeren
+        # Alleen chromium houdt de run snel en licht
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright testen draaien
+        run: npx playwright test
+        env:
+          # Optioneel: voeg hier omgevingsvariabelen of secrets toe
+          BASE_URL: https://jouw-url.nl
+
+      - name: Testrapport uploaden bij fouten
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

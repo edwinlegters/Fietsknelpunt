@@ -1,5 +1,11 @@
-name: Dagelijkse Playwright Test
-
+- name: Playwright testen draaien
+        run: npx playwright test
+        env:
+          LOGIN_REJECT_EMAIL: "wrongemail@bugbug-inbox.com"
+          LOGIN_REJECT_PASSWORD: "wrongpassword"
+          LOGIN_ACCEPT_EMAIL: ${{ secrets.LOGIN_ACCEPT_EMAIL }}
+          LOGIN_ACCEPT_PASSWORD: ${{ secrets.LOGIN_ACCEPT_PASSWORD }}
+          RUN_LIVE_ISSUE_TESTS: "true"
 on:
   schedule:
     # Draait elke dag om 06:00 UTC (07:00 wintertijd / 08:00 zomertijd)

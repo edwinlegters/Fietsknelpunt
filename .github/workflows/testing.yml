@@ -5,7 +5,7 @@ on:
     branches: [ main ]
   schedule:
     # Draait elke dag om 06:00 UTC (07:00 wintertijd / 08:00 zomertijd)
-    - cron: '0 6 * * *'
+    - cron: '16 8 * * *'
   workflow_dispatch:
 
 jobs:
@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Code ophalen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Node.js instellen
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Dependencies installeren
         run: npm ci
